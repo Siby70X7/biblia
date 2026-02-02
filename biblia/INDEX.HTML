@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palavra Diária</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button id="theme-switcher" aria-label="Alternar tema">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <header class="site-header">
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+                <h1>Palavra Diária</h1>
+                <p class="tagline">Inspiração espiritual para cada dia</p>
+            </div>
+            <div class="header-date" id="current-date">
+                <!-- Data será inserida via JavaScript -->
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="daily-verse-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Versículo do Dia</h2>
+                    <div class="verse-actions">
+                        <button class="action-btn share-btn" id="share-daily">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="action-btn audio-btn" id="audio-daily">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="daily-verse-card">
+                    <div class="verse-content">
+                        <p class="verse-text" id="daily-verse-text">Carregando...</p>
+                        <p class="verse-reference" id="daily-verse-reference"></p>
+                    </div>
+                    <div class="verse-message">
+                        <p id="daily-message">Que este versículo abençoe o seu dia!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="themes-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-open"></i> Tópicos para Meditação</h2>
+                    <p class="section-subtitle">Escolha um tema para reflexão espiritual</p>
+                </div>
+                
+                <div class="themes-grid">
+                    <div class="theme-card" data-theme="amor">
+                        <div class="theme-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Amor Divino</h3>
+                        <p>O amor incondicional de Deus</p>
+                    </div>
+                    
+                    <div class="theme-card" data-theme="salvacao">
+                        <div class="theme-icon">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h3>Salvação</h3>
+                        <p>Graça e redenção em Cristo</p>
+                    </div>
+                    
+                    <div class="theme-card" data-theme="alegria">
+                        <div class="theme-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Alegria</h3>
+                        <p>Alegria que vem do Senhor</p>
+                    </div>
+                    
+                    <div class="theme-card" data-theme="consolo">
+                        <div class="theme-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <h3>Consolo</h3>
+                        <p>Conforto nos momentos difíceis</p>
+                    </div>
+                    
+                    <div class="theme-card" data-theme="arrependimento">
+                        <div class="theme-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>Arrependimento</h3>
+                        <p>Perdão e renovação espiritual</p>
+                    </div>
+                    
+                    <div class="theme-card" data-theme="promessas">
+                        <div class="theme-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Promessas</h3>
+                        <p>Fidelidade e propósito divino</p>
+                    </div>
+                </div>
+                
+                <div class="special-verse-container">
+                    <button class="special-verse-btn" id="random-verse">
+                        <div class="special-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <div class="special-text">
+                            <span class="special-title">Palavra para mim</span>
+                            <span class="special-subtitle">Peça inspiração divina</span>
+                        </div>
+                        <div class="arrow-icon">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bell"></i> Lembretes Diários</h2>
+                    <p class="section-subtitle">Receba inspiração espiritual diariamente</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Por E-mail</h3>
+                        <p>Receba o versículo do dia em seu e-mail</p>
+                        <button class="feature-btn" id="email-reminder">Ativar</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <p>Mensagem diária no seu WhatsApp</p>
+                        <button class="feature-btn" id="whatsapp-reminder">Ativar</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Notificações</h3>
+                        <p>Lembrete direto no navegador</p>
+                        <button class="feature-btn" id="browser-reminder">Ativar</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">📖</div>
+                    <div class="footer-logo-text">
+                        <h3>Palavra Diária</h3>
+                        <p>Inspiração espiritual para cada dia</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <button class="footer-link" id="support-btn">
+                        <i class="fas fa-heart"></i> Apoiar este projeto
+                    </button>
+                    <button class="footer-link" id="terms-btn">
+                        <i class="fas fa-file-contract"></i> Termos de uso
+                    </button>
+                    <button class="footer-link" id="privacy-btn">
+                        <i class="fas fa-shield-alt"></i> Privacidade
+                    </button>
+                    <button class="footer-link" id="contact-btn">
+                        <i class="fas fa-envelope"></i> Contato
+                    </button>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© <span id="current-year"></span> Palavra Diária. Todos os direitos reservados.</p>
+                    <p class="footer-note">Este é um projeto independente de inspiração espiritual.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para temas -->
+    <div class="modal" id="theme-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="close-theme-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 id="modal-theme-title">Amor Divino</h2>
+                <p class="modal-subtitle" id="modal-theme-subtitle">O amor incondicional de Deus</p>
+            </div>
+            <div class="modal-body">
+                <div class="theme-message-card">
+                    <div class="message-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="theme-message" id="theme-message-text">
+                        Deus é amor, e quem permanece no amor permanece em Deus, e Deus nele.
+                    </p>
+                </div>
+                <div class="verse-display">
+                    <p class="verse-text-modal" id="theme-verse-text">
+                        Carregando versículo...
+                    </p>
+                    <p class="verse-reference-modal" id="theme-verse-reference"></p>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-action-btn" id="new-theme-verse">
+                        <i class="fas fa-redo"></i> Novo Versículo
+                    </button>
+                    <button class="modal-action-btn share-btn" id="share-theme-verse">
+                        <i class="fas fa-share-alt"></i> Compartilhar
+                    </button>
+                    <button class="modal-action-btn audio-btn" id="audio-theme-verse">
+                        <i class="fas fa-volume-up"></i> Ouvir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para "Palavra para mim" -->
+    <div class="modal" id="random-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="close-random-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2><i class="fas fa-dove"></i> Palavra para você</h2>
+                <p class="modal-subtitle">Deus tem uma mensagem especial para o seu dia</p>
+            </div>
+            <div class="modal-body">
+                <div class="theme-message-card">
+                    <div class="message-icon">
+                        <i class="fas fa-pray"></i>
+                    </div>
+                    <p class="theme-message" id="random-message-text">
+                        Feche os olhos por um momento, respire fundo e peça a Deus que fale ao seu coração através desta palavra.
+                    </p>
+                </div>
+                <div class="verse-display">
+                    <p class="verse-text-modal" id="random-verse-text">
+                        Carregando versículo...
+                    </p>
+                    <p class="verse-reference-modal" id="random-verse-reference"></p>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-action-btn" id="new-random-verse">
+                        <i class="fas fa-redo"></i> Nova Palavra
+                    </button>
+                    <button class="modal-action-btn share-btn" id="share-random-verse">
+                        <i class="fas fa-share-alt"></i> Compartilhar
+                    </button>
+                    <button class="modal-action-btn save-btn" id="save-random-verse">
+                        <i class="fas fa-bookmark"></i> Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Apoiar o Projeto -->
+    <div class="modal" id="support-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="close-support-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2><i class="fas fa-heart"></i> Apoiar este Projeto</h2>
+                <p class="modal-subtitle">Sua contribuição mantém este ministério online</p>
+            </div>
+            <div class="modal-body scrollable">
+                <div class="support-intro">
+                    <p>O <strong>Palavra Diária</strong> é um projeto independente dedicado a levar inspiração espiritual gratuita para milhares de pessoas diariamente. Sua doação ajuda a manter o site no ar, desenvolver novos recursos e apoiar o trabalho missionário.</p>
+                </div>
+                
+                <div class="transparency-section">
+                    <h3><i class="fas fa-chart-pie"></i> Transparência nas Doações</h3>
+                    <p>Comprometemo-nos com total transparência no uso dos recursos:</p>
+                    <div class="donation-distribution">
+                        <div class="distribution-item">
+                            <div class="distribution-bar" style="width: 70%"></div>
+                            <div class="distribution-info">
+                                <span class="distribution-percent">70%</span>
+                                <span class="distribution-label">Manutenção do projeto</span>
+                            </div>
+                        </div>
+                        <div class="distribution-item">
+                            <div class="distribution-bar" style="width: 30%"></div>
+                            <div class="distribution-info">
+                                <span class="distribution-percent">30%</span>
+                                <span class="distribution-label">Doação para <a href="https://portasabertas.org.br" target="_blank">Portas Abertas</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="transparency-note">Publicamos mensalmente os comprovantes de doação em nossa página de transparência.</p>
+                </div>
+                
+                <div class="donation-options">
+                    <h3><i class="fas fa-donate"></i> Formas de Doação</h3>
+                    
+                    <div class="donation-method">
+                        <div class="method-header">
+                            <i class="fas fa-qrcode"></i>
+                            <h4>PIX</h4>
+                        </div>
+                        <p>Faça uma transferência PIX para nossa chave:</p>
+                        <div class="pix-info">
+                            <div class="pix-key">palavradiaria@doacao.com</div>
+                            <button class="copy-btn" id="copy-pix">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        <div class="pix-qr">
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>QR Code PIX</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-method">
+                        <div class="method-header">
+                            <i class="fab fa-bitcoin"></i>
+                            <h4>Criptomoedas</h4>
+                        </div>
+                        <p>Doação anônima via criptomoedas:</p>
+                        <div class="crypto-address">
+                            <p><strong>Bitcoin:</strong> <span class="crypto-code">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</span></p>
+                            <p><strong>Ethereum:</strong> <span class="crypto-code">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</span></p>
+                            <button class="copy-btn" id="copy-crypto">
+                                <i class="fas fa-copy"></i> Copiar Endereço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="prayer-request">
+                    <h3><i class="fas fa-pray"></i> Pedido de Oração</h3>
+                    <p>Gostaria que incluíssemos seu nome em nossas intercessões?</p>
+                    <div class="prayer-option">
+                        <input type="checkbox" id="prayer-checkbox">
+                        <label for="prayer-checkbox">Sim, inclua meu nome na lista de oração</label>
+                    </div>
+                    <div class="prayer-name-input">
+                        <input type="text" id="prayer-name" placeholder="Seu nome (opcional)">
+                    </div>
+                </div>
+                
+                <div class="donation-footer">
+                    <p><i class="fas fa-info-circle"></i> Todas as doações são voluntárias e não há valor mínimo. Agradecemos qualquer contribuição!</p>
+                    <button class="modal-action-btn" id="view-transparency">
+                        <i class="fas fa-chart-bar"></i> Ver Transparência
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Termos de Uso -->
+    <div class="modal" id="terms-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="close-terms-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2><i class="fas fa-file-contract"></i> Termos de Uso e Privacidade</h2>
+                <p class="modal-subtitle">Informações importantes sobre o uso do site</p>
+            </div>
+            <div class="modal-body scrollable">
+                <div class="terms-section">
+                    <h3>1. Isenção de Responsabilidade</h3>
+                    <p>O conteúdo disponível no <strong>Palavra Diária</strong> é fornecido exclusivamente para fins de inspiração espiritual e edificação pessoal. Não substitui aconselhamento pastoral, psicológico ou profissional de qualquer natureza. Os usuários são responsáveis por sua interpretação e aplicação dos textos bíblicos apresentados.</p>
+                    
+                    <h3>2. Projeto Independente</h3>
+                    <p>Este é um projeto independente e não está vinculado a nenhuma denominação religiosa, igreja ou organização específica. O objetivo é compartilhar a mensagem bíblica de forma ecumênica e acessível a todos.</p>
+                    
+                    <h3>3. Política de Privacidade (LGPD)</h3>
+                    <p>Respeitamos sua privacidade e seguimos a Lei Geral de Proteção de Dados (LGPD):</p>
+                    <ul>
+                        <li><strong>Coleta de dados:</strong> Coletamos apenas informações necessárias para funcionalidades do site (como preferências de tema e notificações).</li>
+                        <li><strong>Doações:</strong> Dados fornecidos em doações são utilizados exclusivamente para processamento e transparência financeira.</li>
+                        <li><strong>Cookies:</strong> Utilizamos cookies para melhorar a experiência de navegação e lembrar suas preferências.</li>
+                        <li><strong>Compartilhamento:</strong> Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros.</li>
+                    </ul>
+                    
+                    <h3>4. Direitos Autorais</h3>
+                    <p>Os textos bíblicos são de domínio público ou utilizados sob licenças apropriadas. O restante do conteúdo (design, organização, mensagens) é propriedade do projeto Palavra Diária. É permitido compartilhar os versículos e mensagens, desde que com atribuição ao site.</p>
+                    
+                    <h3>5. Doações e Transparência</h3>
+                    <p>As doações são voluntárias e utilizadas conforme descrito na seção de transparência. Reservamo-nos o direito de alterar a distribuição dos recursos com aviso prévio aos usuários. Comprovantes de doações para organizações parceiras são publicados mensalmente.</p>
+                    
+                    <h3>6. Contato</h3>
+                    <p>Para questões sobre estes termos, privacidade ou qualquer outro assunto relacionado ao site, entre em contato através do e-mail: <strong>contato@palavradiaria.com</strong></p>
+                    
+                    <div class="terms-acceptance">
+                        <p>Ao usar este site, você concorda com estes Termos de Uso e Política de Privacidade.</p>
+                        <p class="update-info">Última atualização: <span id="terms-update-date"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Lembretes -->
+    <div class="modal" id="reminder-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="close-reminder-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Configurar Lembretes</h2>
+                <p class="modal-subtitle">Receba inspiração espiritual regularmente</p>
+            </div>
+            <div class="modal-body">
+                <div class="reminder-option">
+                    <div class="reminder-header">
+                        <i class="fas fa-envelope"></i>
+                        <h3>E-mail Diário</h3>
+                    </div>
+                    <p>Receba o versículo do dia em seu e-mail todas as manhãs.</p>
+                    <div class="reminder-input">
+                        <input type="email" id="reminder-email" placeholder="Seu endereço de e-mail">
+                        <button class="reminder-action-btn" id="activate-email">Ativar</button>
+                    </div>
+                </div>
+                
+                <div class="reminder-option">
+                    <div class="reminder-header">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                    </div>
+                    <p>Receba mensagens inspiradoras diretamente no WhatsApp.</p>
+                    <div class="reminder-input">
+                        <input type="tel" id="reminder-phone" placeholder="Seu número com DDD">
+                        <button class="reminder-action-btn" id="activate-whatsapp">Ativar</button>
+                    </div>
+                </div>
+                
+                <div class="reminder-option">
+                    <div class="reminder-header">
+                        <i class="fas fa-bell"></i>
+                        <h3>Notificações do Navegador</h3>
+                    </div>
+                    <p>Receba notificações diretas no seu computador ou celular.</p>
+                    <button class="reminder-action-btn full-width" id="activate-browser">Ativar Notificações</button>
+                    <p class="reminder-note">Você precisa permitir as notificações quando solicitado pelo navegador.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast para feedback -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <span class="toast-message">Operação realizada com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="versiculos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
